@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="designation_level_bottom" model="cardscan.designation.level">
+        <field name="name">Bottom Level</field>
+        <field name="sequence">10</field>
+        <field name="description">Individual contributors: executives, engineers, associates, assistants, trainees, interns.</field>
+    </record>
+    <record id="designation_level_mid" model="cardscan.designation.level">
+        <field name="name">Mid Level</field>
+        <field name="sequence">20</field>
+        <field name="description">Managers, assistant or deputy managers, supervisors and team leads.</field>
+    </record>
+    <record id="designation_level_senior" model="cardscan.designation.level">
+        <field name="name">Senior Level</field>
+        <field name="sequence">30</field>
+        <field name="description">Senior managers, general managers, department heads, functional directors (Sales Director, Technical Director, Operations Director) and vice presidents.</field>
+    </record>
+    <record id="designation_level_cxo" model="cardscan.designation.level">
+        <field name="name">CXO Level</field>
+        <field name="sequence">40</field>
+        <field name="description">Chief officers (CEO, CFO, CTO...), founders, owners, managing directors and managing partners.</field>
+    </record>
+</odoo>

@@ -1,0 +1,56 @@
+from odoo import api, fields, models
+
+RESEARCH_KEY_SELECTION = [
+    ('linkedin', 'LinkedIn'),
+    ('tenure', 'Professional Background'),
+    ('about', 'Company Overview'),
+    ('industry', 'Industry'),
+    ('founded', 'Established'),
+    ('employees', 'Employees'),
+    ('revenue', 'Revenue'),
+    ('subsidiaries', 'Subsidiaries'),
+    ('management', 'Management'),
+    ('products', 'Products & Services'),
+]
+
+CONFIDENCE_SELECTION = [
+    ('high', 'High'),
+    ('medium', 'Medium'),
+    ('low', 'Low'),
+    ('not_found', 'Not found'),
+]
+
+PERSON_KEYS = ('linkedin', 'tenure')
+
+
+class CardscanResearchLine(models.Model):
+    _name = 'cardscan.research.line'
+    _description = 'CardScan Research Finding'
+    _order = 'scan_id, sequence, id'
+
+    scan_id = fields.Many2one('cardscan.scan', required=True, ondelete='cascade', index=True)
+    sequence = fields.Integer(default=10)
+    key = fields.Selection(RESEARCH_KEY_SELECTION, string='Topic', required=True)
+    subject = fields.Selection(
+        [('person', 'Person'), ('company', 'Company')],
+        compute='_compute_subject', store=True,
+    )
+    value = fields.Text()
+    confidence = fields.Selection(CONFIDENCE_SELECTION, default='not_found', required=True)
+    note = fields.Char(string='Source / Note')
+
+    @api.depends('key')
+    def _compute_subject(self):
+        for line in self:
+            line.subject = 'person' if line.key in PERSON_KEYS else 'company'
+
+
+class CardscanResearchSource(models.Model):
+    _name = 'cardscan.research.source'
+    _description = 'CardScan Research Source'
+    _order = 'scan_id, sequence, id'
+
+    scan_id = fields.Many2one('cardscan.scan', required=True, ondelete='cascade', index=True)
+    sequence = fields.Integer(default=10)
+    title = fields.Char(required=True)
+    url = fields.Char(string='URL', required=True)

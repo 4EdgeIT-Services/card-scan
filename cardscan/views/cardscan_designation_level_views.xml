@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cardscan_designation_level_view_list" model="ir.ui.view">
+        <field name="name">cardscan.designation.level.view.list</field>
+        <field name="model">cardscan.designation.level</field>
+        <field name="arch" type="xml">
+            <list string="Designation Levels" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cardscan_designation_level_action" model="ir.actions.act_window">
+        <field name="name">Designation Levels</field>
+        <field name="res_model">cardscan.designation.level</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define seniority levels</p>
+            <p>The AI reads each level's description when it classifies a card.</p>
+        </field>
+    </record>
+</odoo>

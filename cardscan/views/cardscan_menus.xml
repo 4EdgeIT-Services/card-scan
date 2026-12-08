@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="cardscan_menu_scans"
+              name="Card Scans"
+              parent="crm.crm_menu_sales"
+              action="cardscan_scan_action"
+              sequence="15"/>
+
+    <menuitem id="cardscan_menu_designation_levels"
+              name="Designation Levels"
+              parent="crm.crm_menu_config"
+              action="cardscan_designation_level_action"
+              groups="sales_team.group_sale_manager"
+              sequence="40"/>
+</odoo>

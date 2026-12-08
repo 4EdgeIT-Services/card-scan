@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.cardscan</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='crm']" position="inside">
+                <block title="CardScan" id="cardscan_settings">
+                    <setting string="Card reading" help="Groq is tried first; Gemini is used if Groq is missing or fails. One key is enough.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="cardscan_groq_api_key" class="col-lg-4 o_light_label"/>
+                                <field name="cardscan_groq_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="cardscan_gemini_api_key" class="col-lg-4 o_light_label"/>
+                                <field name="cardscan_gemini_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Company research" help="Web search by Tavily, summarised by Groq. Needs the Groq key too.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="cardscan_tavily_api_key" class="col-lg-4 o_light_label"/>
+                                <field name="cardscan_tavily_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="AI models" help="Change only if a provider retires a model.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="cardscan_groq_vision_model" class="col-lg-4 o_light_label"/>
+                                <field name="cardscan_groq_vision_model" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="cardscan_groq_research_model" class="col-lg-4 o_light_label"/>
+                                <field name="cardscan_groq_research_model" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="cardscan_gemini_model" class="col-lg-4 o_light_label"/>
+                                <field name="cardscan_gemini_model" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting help="Suggest an industry and designation level as soon as research finishes.">
+                        <field name="cardscan_auto_classify"/>
+                        <div class="mt-2">
+                            <button type="action" name="cardscan.cardscan_designation_level_action"
+                                    string="Designation Levels" icon="oi-arrow-right" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

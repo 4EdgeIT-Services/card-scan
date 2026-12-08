@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_cardscan_scan_own,CardScan: own scans,cardscan.scan,sales_team.group_sale_salesman,crud,"[('user_id', '=', user.id)]"
+access_cardscan_scan_all,CardScan: all scans,cardscan.scan,sales_team.group_sale_salesman_all_leads,crud,
+access_cardscan_scan_company,CardScan: multi-company,cardscan.scan,,crud,"[('company_id', 'in', company_ids)]"
+access_cardscan_research_line_own,CardScan research: own scans,cardscan.research.line,sales_team.group_sale_salesman,crud,"[('scan_id.user_id', '=', user.id)]"
+access_cardscan_research_line_all,CardScan research: all scans,cardscan.research.line,sales_team.group_sale_salesman_all_leads,crud,
+access_cardscan_research_source_own,CardScan sources: own scans,cardscan.research.source,sales_team.group_sale_salesman,crud,"[('scan_id.user_id', '=', user.id)]"
+access_cardscan_research_source_all,CardScan sources: all scans,cardscan.research.source,sales_team.group_sale_salesman_all_leads,crud,
+access_cardscan_designation_level_user,CardScan designation levels: read,cardscan.designation.level,sales_team.group_sale_salesman,r,
+access_cardscan_designation_level_manager,CardScan designation levels: manage,cardscan.designation.level,sales_team.group_sale_manager,crud,
