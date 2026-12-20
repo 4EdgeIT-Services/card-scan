@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.leadedge_ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='crm']" position="inside">
+                <block title="LeadEdge AI" id="leadedge_ai_settings">
+                    <setting string="Card reading" help="Which AI reads the card photos.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="leadedge_ai_extract_provider" string="Provider" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_extract_provider" class="col-lg-8"/>
+                            </div>
+                        </div>
+                        <div class="content-group mt-3" name="leadedge_ai_advanced">
+                            <span class="o_form_label">Advanced</span>
+                            <div class="text-muted">Optional: a second provider used if the first fails or hits its limit.</div>
+                            <div class="row mt-1">
+                                <label for="leadedge_ai_extract_fallback" string="Fallback" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_extract_fallback" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Research and classification" help="Which AI researches the company and suggests the industry and seniority.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="leadedge_ai_research_provider" string="Provider" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_research_provider" class="col-lg-8"/>
+                            </div>
+                            <div class="row" invisible="leadedge_ai_research_provider not in ('openai', 'anthropic', 'gemini')">
+                                <label for="leadedge_ai_search_engine" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_search_engine" class="col-lg-8"/>
+                            </div>
+                            <div class="text-muted" invisible="leadedge_ai_research_provider in ('openai', 'anthropic', 'gemini')">
+                                This provider searches the web with Tavily: add a Tavily key below.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Background processing"
+                             help="How far bulk uploads and &quot;Process in Background&quot; go on their own. A lead is only created when the card is readable and no similar lead exists.">
+                        <field name="leadedge_ai_auto_target" widget="radio"/>
+                    </setting>
+                    <setting help="Suggest an industry and designation level as soon as research finishes.">
+                        <field name="leadedge_ai_auto_classify"/>
+                        <div class="mt-2">
+                            <button type="action" name="leadedge_ai.leadedge_ai_designation_level_action"
+                                    string="Designation Levels" icon="oi-arrow-right" class="btn-link"/>
+                        </div>
+                    </setting>
+
+                    <setting string="Groq" help="Fast, with a free tier. Get a key at console.groq.com."
+                             invisible="'groq' not in (leadedge_ai_extract_provider, leadedge_ai_extract_fallback, leadedge_ai_research_provider)">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="leadedge_ai_groq_api_key" string="API Key" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_groq_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="leadedge_ai_groq_vision_model" string="Card Reading Model" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_groq_vision_model" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="leadedge_ai_groq_research_model" string="Research Model" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_groq_research_model" class="col-lg-8"/>
+                            </div>
+                            <button name="action_leadedge_ai_test_provider" type="object" string="Test Groq"
+                                    icon="oi-arrow-right" class="btn-link" context="{'leadedge_ai_provider': 'groq'}"/>
+                        </div>
+                    </setting>
+                    <setting string="OpenAI" help="Get a key at platform.openai.com. Can search the web itself."
+                             invisible="'openai' not in (leadedge_ai_extract_provider, leadedge_ai_extract_fallback, leadedge_ai_research_provider)">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="leadedge_ai_openai_api_key" string="API Key" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_openai_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="leadedge_ai_openai_model" string="Model" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_openai_model" class="col-lg-8"/>
+                            </div>
+                            <button name="action_leadedge_ai_test_provider" type="object" string="Test OpenAI"
+                                    icon="oi-arrow-right" class="btn-link" context="{'leadedge_ai_provider': 'openai'}"/>
+                        </div>
+                    </setting>
+                    <setting string="Anthropic (Claude)" help="Get a key at console.anthropic.com. Can search the web itself. Needs the anthropic Python package on the server."
+                             invisible="'anthropic' not in (leadedge_ai_extract_provider, leadedge_ai_extract_fallback, leadedge_ai_research_provider)">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="leadedge_ai_anthropic_api_key" string="API Key" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_anthropic_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="leadedge_ai_anthropic_model" string="Model" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_anthropic_model" class="col-lg-8"/>
+                            </div>
+                            <button name="action_leadedge_ai_test_provider" type="object" string="Test Claude"
+                                    icon="oi-arrow-right" class="btn-link" context="{'leadedge_ai_provider': 'anthropic'}"/>
+                        </div>
+                    </setting>
+                    <setting string="Google Gemini" help="Free tier available. Get a key at aistudio.google.com. Can search the web itself."
+                             invisible="'gemini' not in (leadedge_ai_extract_provider, leadedge_ai_extract_fallback, leadedge_ai_research_provider)">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="leadedge_ai_gemini_api_key" string="API Key" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_gemini_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="leadedge_ai_gemini_model" string="Model" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_gemini_model" class="col-lg-8"/>
+                            </div>
+                            <button name="action_leadedge_ai_test_provider" type="object" string="Test Gemini"
+                                    icon="oi-arrow-right" class="btn-link" context="{'leadedge_ai_provider': 'gemini'}"/>
+                        </div>
+                    </setting>
+                    <setting string="Custom (OpenAI-compatible)" help="Any API that speaks OpenAI's chat format: OpenRouter, Mistral, Together, Azure OpenAI, or your own Ollama or vLLM server. With a local server, card photos never leave your network."
+                             invisible="'custom' not in (leadedge_ai_extract_provider, leadedge_ai_extract_fallback, leadedge_ai_research_provider)">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="leadedge_ai_custom_base_url" string="Base URL" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_custom_base_url" class="col-lg-8" placeholder="https://openrouter.ai/api/v1"/>
+                            </div>
+                            <div class="row">
+                                <label for="leadedge_ai_custom_api_key" string="API Key" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_custom_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="leadedge_ai_custom_model" string="Model" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_custom_model" class="col-lg-8"/>
+                            </div>
+                            <button name="action_leadedge_ai_test_provider" type="object" string="Test Custom Provider"
+                                    icon="oi-arrow-right" class="btn-link" context="{'leadedge_ai_provider': 'custom'}"/>
+                        </div>
+                    </setting>
+                    <setting string="Tavily web search" help="Web search for research with Groq or a custom provider. Get a key at app.tavily.com."
+                             invisible="leadedge_ai_research_provider in ('openai', 'anthropic', 'gemini') and leadedge_ai_search_engine != 'tavily'">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="leadedge_ai_tavily_api_key" string="API Key" class="col-lg-4 o_light_label"/>
+                                <field name="leadedge_ai_tavily_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                            <button name="action_leadedge_ai_test_provider" type="object" string="Test Tavily"
+                                    icon="oi-arrow-right" class="btn-link" context="{'leadedge_ai_provider': 'tavily'}"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Started on demand when scans are queued; the interval is only a safety net. -->
+    <record id="ir_cron_leadedge_ai_process_queue" model="ir.cron">
+        <field name="name">LeadEdge AI: Process Queued Scans</field>
+        <field name="model_id" ref="model_leadedge_ai_scan"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_queue()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">30</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

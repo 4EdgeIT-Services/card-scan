@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+access_leadedge_ai_scan_own,LeadEdge AI: own scans,leadedge_ai.scan,sales_team.group_sale_salesman,crud,"[('user_id', '=', user.id)]"
+access_leadedge_ai_scan_all,LeadEdge AI: all scans,leadedge_ai.scan,sales_team.group_sale_salesman_all_leads,crud,
+access_leadedge_ai_scan_company,LeadEdge AI: multi-company,leadedge_ai.scan,,crud,"[('company_id', 'in', company_ids)]"
+access_leadedge_ai_research_line_own,LeadEdge AI research: own scans,leadedge_ai.research.line,sales_team.group_sale_salesman,crud,"[('scan_id.user_id', '=', user.id)]"
+access_leadedge_ai_research_line_all,LeadEdge AI research: all scans,leadedge_ai.research.line,sales_team.group_sale_salesman_all_leads,crud,
+access_leadedge_ai_research_source_own,LeadEdge AI sources: own scans,leadedge_ai.research.source,sales_team.group_sale_salesman,crud,"[('scan_id.user_id', '=', user.id)]"
+access_leadedge_ai_research_source_all,LeadEdge AI sources: all scans,leadedge_ai.research.source,sales_team.group_sale_salesman_all_leads,crud,
+access_leadedge_ai_designation_level_user,LeadEdge AI designation levels: read,leadedge_ai.designation.level,sales_team.group_sale_salesman,r,
+access_leadedge_ai_designation_level_manager,LeadEdge AI designation levels: manage,leadedge_ai.designation.level,sales_team.group_sale_manager,crud,
+access_leadedge_ai_batch_own,LeadEdge AI uploads: own,leadedge_ai.batch,sales_team.group_sale_salesman,crud,"[('user_id', '=', user.id)]"
+access_leadedge_ai_batch_all,LeadEdge AI uploads: all,leadedge_ai.batch,sales_team.group_sale_salesman_all_leads,crud,
+access_leadedge_ai_batch_company,LeadEdge AI uploads: multi-company,leadedge_ai.batch,,crud,"[('company_id', 'in', company_ids)]"
+access_leadedge_ai_bulk_upload,LeadEdge AI bulk upload wizard,leadedge_ai.bulk.upload,sales_team.group_sale_salesman,crud,

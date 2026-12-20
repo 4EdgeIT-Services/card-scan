@@ -1,6 +1,6 @@
-# card-scan
+# LeadEdge AI
 
-**CardScan**: an Odoo 20 module that scans business cards with AI and creates CRM leads or contacts. The module is in [`cardscan/`](cardscan/README.md).
+**LeadEdge AI**: an Odoo 20 module that scans business cards with AI and creates CRM leads or contacts. The module is in [`leadedge_ai/`](leadedge_ai/README.md).
 
 ## Install
 
@@ -19,7 +19,7 @@ Use the Python that runs Odoo to check that `requests` and `Pillow` are installe
      ```
    - **Or** link the module into an addons folder that Odoo already uses:
      ```bash
-     ln -s /opt/odoo/card-scan/cardscan /path/to/your/addons/cardscan
+     ln -s /opt/odoo/card-scan/leadedge_ai /path/to/your/addons/leadedge_ai
      ```
 
 3. In `odoo.conf`, allow slow AI calls. A card read can take up to 150 seconds:
@@ -32,9 +32,9 @@ Use the Python that runs Odoo to check that `requests` and `Pillow` are installe
 5. Install the module:
    1. Turn on developer mode.
    2. Go to **Apps → Update Apps List**.
-   3. Search for **CardScan** and click **Activate**.
+   3. Search for **LeadEdge AI** and click **Activate**.
 
-6. Under **Settings → CRM → CardScan**, add the API keys:
+6. Under **Settings → CRM → LeadEdge AI**, add the API keys:
    - **Groq**: required
    - **Tavily**: needed for company research
    - **Gemini**: optional, used as a backup card reader
@@ -43,7 +43,19 @@ Use the Python that runs Odoo to check that `requests` and `Pillow` are installe
 
 ```bash
 cd /opt/odoo/card-scan && git pull
-odoo -c /etc/odoo/odoo.conf -d <db> -u cardscan --stop-after-init
+odoo -c /etc/odoo/odoo.conf -d <db> -u leadedge_ai --stop-after-init
 ```
 
 Then restart Odoo.
+
+### Coming from CardScan
+
+The module used to be called `cardscan`. On a server that already has it installed, don't run the normal update: Odoo would look for a module that no longer exists. Stop Odoo, back up the database, then:
+
+```bash
+cd /opt/odoo/card-scan && git pull
+psql -d <db> -v ON_ERROR_STOP=1 --single-transaction -f scripts/rename_cardscan_to_leadedge_ai.sql
+odoo -c /etc/odoo/odoo.conf -d <db> -u leadedge_ai --stop-after-init
+```
+
+If you linked the module into another addons folder, replace that link with one to `leadedge_ai`. Then start Odoo. Scans, photos and settings are kept.
